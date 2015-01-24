@@ -11,20 +11,20 @@ Pour tester avec un Apache (pour le développement), il y a un problème de Cros
    mod_proxy
    mod_rewrite
 
-- Ouvrir le fichier suivant "httpd.conf", et décommentez la partie suivante : Include conf/extra/httpd-vhosts.conf (il faut simplement enlever le # devant)
+- Ouvrir le fichier suivant "httpd.conf" (Si vous utilisez WAMP, se rendre sur <REPERTOIRE WAMP>\bin\apache\apacheX.X.X\conf puis vous trouverez le fichier "httpd.conf") et décommentez la partie suivante : Include conf/extra/httpd-vhosts.conf (il faut simplement enlever le # devant)
 
-- Ouvrir le fichier "httpd-vhosts.conf" dans le répertoire d'Apache. Si vous utilisez WAMP, se rendre sur <REPERTOIRE WAMP>\bin\apache\apacheX.X.X\conf\extra, puis vous trouverez le fichier "httpd-vhosts.conf".
+- Ouvrir le fichier "httpd-vhosts.conf" dans le répertoire d'Apache (Si vous utilisez WAMP, se rendre sur <REPERTOIRE WAMP>\bin\apache\apacheX.X.X\conf\extra, puis vous trouverez le fichier "httpd-vhosts.conf").
 
 - Dans ce fichier, ajouter les lignes suivantes à la fin du fichier :
 
-<VirtualHost *:80>
-	RewriteEngine On
-	ProxyRequests Off
-	<Proxy>
-		Order deny,allow
-		Allow from all
-	</Proxy>
-	ProxyPass /datas http://donnees.roulez-eco.fr/opendata/jour
-</VirtualHost>
+`<VirtualHost *:80>`
+ 	`RewriteEngine On`
+	`ProxyRequests Off`
+	`<Proxy>`
+		`Order deny,allow`
+		`Allow from all`
+	`</Proxy>`
+	`ProxyPass /datas http://donnees.roulez-eco.fr/opendata/jour`
+`</VirtualHost>`
 
-- Redémarrer Apache,
+- Redémarrer Apache
