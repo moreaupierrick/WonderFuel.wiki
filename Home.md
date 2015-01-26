@@ -5,11 +5,14 @@ Le fichier a récupéré est un un ZIP qui contient un XML avec toutes les donn�
 Pour tester avec un Apache (pour le développement), il y a un problème de Cross-Domain. Pour rectifier cela, il faut créer un Proxy :
 
 - Activer les modules Apache suivants : 
+   mod_headers
    mod_proxy_html
    mod_proxy_http
    mod_proxy_connect
    mod_proxy
+   mod_request
    mod_rewrite
+   mod_vhost_alias
 
 - Ouvrir le fichier suivant "httpd.conf" (Si vous utilisez WAMP, se rendre sur <REPERTOIRE WAMP>\bin\apache\apacheX.X.X\conf puis vous trouverez le fichier "httpd.conf") et décommentez la partie suivante : Include conf/extra/httpd-vhosts.conf (il faut simplement enlever le # devant)
 
