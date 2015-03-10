@@ -36,15 +36,15 @@ Attention la suite de la configuration est destiné à un WAMP installé sur un 
 
 - Dans ce fichier, ajouter les lignes suivantes à la fin du fichier :
 
-`<VirtualHost *:80>`
-	`RewriteEngine On`
-	`ProxyRequests Off`
-	`<Proxy>`
-		`Order deny,allow`
-		`Allow from all`
-	`</Proxy>`
-	`ProxyPass /datas http://donnees.roulez-eco.fr/opendata/jour`
-`</VirtualHost>`
+`<VirtualHost *:80>
+	RewriteEngine On
+	ProxyRequests Off
+	<Proxy>
+		Order deny,allow
+		Allow from all
+	</Proxy>
+	ProxyPass /datas http://donnees.roulez-eco.fr/opendata/jour
+</VirtualHost>`
 
 ***
 
@@ -52,10 +52,10 @@ Dans le cas d'un LAMP,
 
 - Ajouter la ligne suivante dans /etc/apache2/site-enabled/000-default :
 
-<VirtualHost *:80>
+'<VirtualHost *:80>
         ServerName 195.154.73.134
         ProxyPass /datas http://donnees.roulez-eco.fr/opendata/jour
-</VirtualHost>
+</VirtualHost>'
 
 - Redémarrer LAMP
 
