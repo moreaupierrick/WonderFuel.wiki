@@ -1,3 +1,16 @@
+### Installation
+
+Vous pouvez installer l'application sur Firefox OS. Dans ce cas, modifier le fichier suivant : /lib/Datas.js
+
+Remplacer la ligne 12 par la suivante : 
+JSZipUtils.getBinaryContent('http://donnees.roulez-eco.fr/opendata/jour ', function(err, data) {
+
+Si vous voulez l'installer sur un serveur équipé de WAMP, remplacer la ligne 12 par la suivante : 
+JSZipUtils.getBinaryContent('http://localhost/datas', function(err, data) {
+Puis suivez l'aide ci-dessous pour configurer le serveur Web
+
+***
+
 ### Configuration d'APACHE pour récupérer le fichier contenant toutes les données
 
 Le fichier à récupérer est un un ZIP qui contient un XML avec toutes les données des stations services de France.
@@ -13,6 +26,8 @@ Pour tester avec un serveur Apache (pour le développement), il y a un problème
    * mod_request
    * mod_rewrite
    * mod_vhost_alias
+
+Attention la suite de la configuration est destiné à un WAMP installé sur un Windows. Si ce n'est pas le cas, ignorer la suite.
 
 - Ouvrir le fichier <code>httpd.conf</code> (Si vous utilisez WAMP, se rendre sur <REPERTOIRE WAMP>\bin\apache\apacheX.X.X\conf puis vous trouverez le fichier "httpd.conf") et décommentez la partie suivante : 
 <pre>Include conf/extra/httpd-vhosts.conf</pre> (il faut simplement enlever le # devant)
@@ -31,4 +46,4 @@ Pour tester avec un serveur Apache (pour le développement), il y a un problème
 	ProxyPass /datas http://donnees.roulez-eco.fr/opendata/jour
 </VirtualHost></pre>
 
-- Redémarrer Apache
+Dans le cas d'une configuration WAMP sur un système UNIX :
