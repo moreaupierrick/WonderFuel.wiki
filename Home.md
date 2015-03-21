@@ -1,63 +1,62 @@
-### Installation
+#Installation
 
-Vous pouvez installer l'application sur Firefox OS. Dans ce cas, modifier le fichier suivant : /lib/Datas.js
-
-Remplacer la ligne 12 par la suivante : 
-JSZipUtils.getBinaryContent('http://donnees.roulez-eco.fr/opendata/jour ', function(err, data) {
-
-Si vous voulez l'installer sur un serveur équipé de WAMP, remplacer la ligne 12 par la suivante : 
-JSZipUtils.getBinaryContent('http://localhost/datas', function(err, data) {
-Puis suivez l'aide ci-dessous pour configurer le serveur Web
+L'installation de l'application peut se faire sur Firefox OS ou bien sur un serveur. 
 
 ***
 
-### Configuration d'APACHE pour récupérer le fichier contenant toutes les données
-
-Le fichier à récupérer est un un ZIP qui contient un XML avec toutes les données des stations services de France.
-
-Pour tester avec un serveur Apache (pour le développement), il y a un problème de Cross-Domain. Pour rectifier cela, il faut créer un Proxy :
-
-- Activer les modules Apache suivants : 
-   * mod_headers
-   * mod_proxy_html
-   * mod_proxy_http
-   * mod_proxy_connect
-   * mod_proxy
-   * mod_request
-   * mod_rewrite
-   * mod_vhost_alias
-
-Attention la suite de la configuration est destiné à un WAMP installé sur un Windows. Si ce n'est pas le cas, ignorer la suite.
-
-- Ouvrir le fichier <code>httpd.conf</code> (Si vous utilisez WAMP, se rendre sur <REPERTOIRE WAMP>\bin\apache\apacheX.X.X\conf puis vous trouverez le fichier "httpd.conf") et décommentez la partie suivante : 
-<pre>Include conf/extra/httpd-vhosts.conf</pre> (il faut simplement enlever le # devant)
-
-- Ouvrir le fichier <code>httpd-vhosts.conf</code> dans le répertoire d'Apache (Si vous utilisez WAMP, se rendre sur <REPERTOIRE WAMP>\bin\apache\apacheX.X.X\conf\extra, puis vous trouverez le fichier "httpd-vhosts.conf").
-
-- Dans ce fichier, ajouter les lignes suivantes à la fin du fichier :
-
-<VirtualHost *:80>
-	RewriteEngine On
-	ProxyRequests Off
-	<Proxy>
-		Order deny,allow
-		Allow from all
-	</Proxy>
-	ProxyPass /datas http://donnees.roulez-eco.fr/opendata/jour
-</VirtualHost>
+##A. Installation sur Firefox OS
+Modifier le fichier **/lib/Datas.js** en remplaçant la ligne 12 par : 
+`JSZipUtils.getBinaryContent('http://donnees.roulez-eco.fr/opendata/jour ', function(err, data) {`.
 
 ***
 
-Dans le cas d'un LAMP,
+##B. Installation sur un serveur LAMP
 
-- Ajouter la ligne suivante dans /etc/apache2/site-enabled/000-default :
+1. Dans le fichier `/etc/apache2/site-enabled/000-default`, ajouter les lignes suivantes :
 
-<VirtualHost *:80>
-        ServerName 195.154.73.134
-        ProxyPass /datas http://donnees.roulez-eco.fr/opendata/jour
-</VirtualHost>
+		<VirtualHost *:80>
+        	ServerName 195.154.73.134
+        	ProxyPass /datas http://donnees.roulez-eco.fr/opendata/jour
+		</VirtualHost>
 
-- Redémarrer LAMP
+2. Redémarrer le serveur LAMP.
 
-- Puis remplacer la ligne 12 par la suivante : 
-JSZipUtils.getBinaryContent('http://localhost/datas', function(err, data) {
+3. Modifier le fichier **/lib/Datas.js** en remplaçant la ligne 12 par : 
+`JSZipUtils.getBinaryContent('http://localhost/datas', function(err, data) {`.
+
+***
+
+##C. Installation sur un serveur WAMP
+1. Modifier le fichier **/lib/Datas.js** en remplaçant la ligne 12 par : 
+`JSZipUtils.getBinaryContent('http://localhost/datas', function(err, data) {`.
+
+Puis suivez l'aide ci-dessous pour configurer le serveur Web.
+
+### Configuration d'Apache pour récupérer le fichier contenant toutes les données
+
+1. Récupérer le ZIP qui contient un XML avec toutes les données des stations services de France : `TODO INDIQUER L'URL`
+
+2. Créer un proxy pour résoudre le problème de Cross-Domain, en **activant les modules Apache suivants** : 
+   	* mod_headers
+   	* mod_proxy_html
+   	* mod_proxy_http
+   	* mod_proxy_connect
+   	* mod_proxy
+   	* mod_request
+   	* mod_rewrite
+   	* mod_vhost_alias
+
+3. Ouvrir le fichier `httpd.conf`. Se rendre sur _<REPERTOIRE WAMP>\bin\apache\apacheX.X.X\conf_ puis vous trouverez le fichier "httpd.conf" et décommentez la partie suivante en retirant le # : 
+`Include conf/extra/httpd-vhosts.conf`
+
+4. Se rendre sur _<REPERTOIRE WAMP>\bin\apache\apacheX.X.X\conf\extra_ dans le fichier `httpd-vhosts.conf`, ajouter les lignes suivantes :
+
+		<VirtualHost *:80>
+			RewriteEngine On
+			ProxyRequests Off
+			<Proxy>
+				Order deny,allow
+				Allow from all
+			</Proxy>
+			ProxyPass /datas http://donnees.roulez-eco.fr/opendata/jour
+		</VirtualHost>
